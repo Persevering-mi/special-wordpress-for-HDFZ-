@@ -1,0 +1,40 @@
+# ===========================
+# 校园墙项目 HDFZwebsite4 .gitignore
+# ===========================
+
+# 缓存与日志
+*.log
+*.cache
+.cache/
+.slidep/
+
+# 临时文件
+*.tmp
+*.swp
+*.bak
+*.zip
+*.rar
+*.7z
+*.tar.gz
+.DS_Store
+Thumbs.db
+
+# 站点配置（不上传真实数据库密码/服务器配置）
+wp-config.php
+*.sql
+
+# 本地工作区元数据
+.workbuddy/
+.idea/
+.vscode/
+
+# WordPress 上传目录（资源太大+不通用，按需自行上传）
+assets/uploads-2026/
+
+# Sakurairo 父主题（不是本项目开发范围）
+themes/Sakurairo/
+
+# 其它 WordPress 核心（万一误拷进来）
+wordpress/wp-admin/
+wordpress/wp-includes/
+wordpress/wp-content/uploads/

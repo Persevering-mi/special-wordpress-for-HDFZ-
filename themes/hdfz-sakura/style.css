@@ -1,0 +1,989 @@
+/*
+Theme Name: HDFZ Sakura
+Template: Sakurairo
+Description: 海大附中校园墙子主题——继承 Sakurairo，承载第一阶段功能（注册登录/稿件评论/版本更新页）与视觉迁移（背景/品牌/第一代页面）。
+Version: 1.2.0
+Requires at least: 6.0
+Tested up to: 6.8
+Requires PHP: 8.0
+License: GNU GPL v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: hdfz-sakura
+*/
+
+/* ============================================================
+   迁移第一代（static-site）视觉：
+   - 首页封面使用原静态站 cover.png
+   - 全站背景沿用第一代的 bg1.png
+   - 品牌色辅助变量（海大蓝）
+   ============================================================ */
+
+:root {
+    --hdfz-brand: #2b6cb0;
+    --hdfz-brand-soft: #ebf4ff;
+}
+
+/* 全站背景沿用第一代的 bg1.png；用 !important 锁定，防止 Sakurairo 的
+   皮肤背景 JS(皮肤_bg0 原为远程空图)在加载后覆盖清空 */
+html {
+    background-image: url("assets/images/bg1.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+body {
+    background-image: url("assets/images/bg1.png") !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-attachment: fixed !important;
+    background-size: cover !important;
+}
+
+/* 彻底隐藏 Sakurairo 的"随机换张背景"骰子按钮 */
+.bg-switch,
+#bg-next {
+    display: none !important;
+}
+
+/* 子页面顶部横幅（还原第一代的 mc/pc/misc 专属 banner） */
+.hdfz-page-banner {
+    width: 100%;
+    max-height: 260px;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 0 0 22px;
+    box-shadow: 0 6px 20px rgba(27, 79, 140, 0.18);
+}
+.hdfz-page-banner img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+/* 关于我们：成员卡 / 优秀员工卡（还原第一代排版） */
+.hdfz-member-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+    text-align: center;
+    margin: 0 0 20px;
+}
+.hdfz-member-card {
+    background: #f5f7fa;
+    border-radius: 14px;
+    border: 2px solid #fff;
+    padding: 16px 12px;
+}
+.hdfz-member-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 8px;
+    display: block;
+    border: 2px solid #fff;
+}
+.hdfz-emp-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin: 0 0 20px;
+    text-align: center;
+}
+.hdfz-emp-card {
+    background: #f5f7fa;
+    border-radius: 14px;
+    border: 2px solid #fff;
+    padding: 16px 20px;
+    min-width: 130px;
+}
+.hdfz-emp-card img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin: 0 auto 8px;
+    display: block;
+}
+.hdfz-donate-qr {
+    display: block;
+    max-width: 280px;
+    margin: 0 auto 16px;
+    border-radius: 14px;
+    border: 3px solid #1B4F8C;
+    padding: 6px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(27, 79, 140, 0.15);
+}
+
+/* 内容区半透明毛玻璃，露出 body 背景图，同时保证可读性 */
+#wrapper,
+.wrapper,
+#content,
+.site-content {
+    background: rgba(255, 255, 255, 0.78) !important;
+    backdrop-filter: saturate(180%) blur(8px);
+    -webkit-backdrop-filter: saturate(180%) blur(8px);
+}
+
+body.dark #wrapper,
+body.dark .wrapper,
+body.dark #content,
+body.dark .site-content {
+    background: rgba(51, 51, 51, 0.78) !important;
+}
+
+/* 首页封面恢复为第一代 cover.png，并强制全屏 */
+.home .headertop,
+.frontpage .headertop {
+    height: 100vh !important;
+    overflow: visible !important;
+}
+
+.home #centerbg,
+.frontpage #centerbg {
+    background-image: url("assets/images/cover.png") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+/* 封面文字加大、居中、白色阴影（贴近原静态站） */
+.home .focusinfo,
+.frontpage .focusinfo {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.home .focusinfo .center-text,
+.frontpage .focusinfo .center-text {
+    color: #fff;
+    font-size: 80px;
+}
+
+@media (max-width: 860px) {
+    .home .focusinfo .center-text,
+    .frontpage .focusinfo .center-text {
+        font-size: 48px;
+    }
+}
+
+/* ============================================================
+   自定义用户头像下拉菜单增强
+   ============================================================ */
+.hdfz-user-avatar .header-user-menu a {
+    display: block;
+    padding: 8px 14px;
+    white-space: nowrap;
+    color: #505050;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.hdfz-user-avatar .header-user-menu a:hover {
+    background: rgba(43, 108, 176, 0.08);
+    color: var(--hdfz-brand);
+}
+
+/* ============================================================
+   第一代“频道卡片/公告栏”等简单排版增强（不影响 Sakurairo 主体）
+   ============================================================ */
+.hdfz-lead {
+    font-size: 1.15em;
+    color: var(--hdfz-brand);
+    font-weight: 600;
+}
+
+.hdfz-channels h3 {
+    margin-bottom: .2em;
+    color: var(--hdfz-brand);
+}
+
+.hdfz-channels p {
+    margin-top: 0;
+}
+
+.entry-content ul {
+    padding-left: 1.4em;
+}
+
+/* ============================================================
+   顶部仅保留长搜索条，主导航移到左侧固定边栏
+   （参考 HSBC 学校官网风格：深蓝顶栏、搜索居中）
+   ============================================================ */
+
+/* 顶部 header 改为学校官网风格的深蓝实色条，并三栏布局 */
+.site-header {
+    background: #1B4F8C !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    border-bottom: none !important;
+    height: 60px;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 0 16px !important;
+}
+
+/* Logo 与站点标题变白，并彻底去掉背景/圆角/阴影（避免"深浅蓝大圆角框"） */
+.site-header .site-branding,
+.site-header .site-branding * {
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.site-header .site-title,
+.site-header .site-title-logo + .site-title {
+    color: #fff !important;
+}
+
+.site-header .site-branding a {
+    color: #fff !important;
+}
+
+/* 顶栏左侧站点标识：头像 + 站点名 */
+.hdfz-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    color: #fff;
+    text-decoration: none;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.hdfz-header-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.hdfz-header-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    mix-blend-mode: normal;
+}
+
+.hdfz-header-site-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+/* 桌面端：顶栏右侧原头像入口隐藏（已移到顶栏左侧） */
+@media (min-width: 861px) {
+    .site-header .user-menu-wrapper {
+        display: none !important;
+    }
+    /* 桌面端隐藏移动端侧边栏元素 */
+    #hdfz-sb-toggle,
+    #hdfz-sb-overlay,
+    #hdfz-sb-sidebar {
+        display: none !important;
+    }
+}
+
+/* 顶部搜索条容器：彻底清除 Sakurairo 默认的圆角玻璃框（白色半透明圆角框） */
+.nav-search-wrapper,
+.hdfz-search-wrapper {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.hdfz-search-wrapper {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 16px;
+    max-width: 560px;
+    min-width: 0;
+}
+
+.hdfz-search-bar {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background: transparent;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* 搜索框只有一层白色圆角，无任何外侧阴影 */
+.hdfz-search-bar input[type="search"] {
+    width: 100%;
+    height: 36px;
+    padding: 0 14px 0 40px;
+    border: none;
+    border-radius: 18px;
+    background: #fff;
+    color: #333;
+    font-size: 14px;
+    outline: none;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    -moz-box-shadow: none !important;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    transition: none;
+}
+
+.hdfz-search-bar input[type="search"]:focus {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    -moz-box-shadow: none !important;
+}
+
+/* 去掉 WebKit 搜索框右侧默认清除按钮，避免色块 */
+.hdfz-search-bar input[type="search"]::-webkit-search-cancel-button,
+.hdfz-search-bar input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+/* 搜索图标：左上角、放大 */
+.hdfz-search-bar .fa-magnifying-glass {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1B4F8C;
+    font-size: 18px;
+    pointer-events: none;
+}
+
+/* 提交按钮完全隐藏但保留可点击（避免右侧出现色块） */
+.hdfz-search-bar button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* 隐藏原来的搜索图标（避免冲突） */
+.site-header .searchbox.js-toggle-search {
+    display: none !important;
+}
+
+/* ============================================================
+   页脚：替换 Sakurairo 默认版权与图标
+   ============================================================ */
+
+.hdfz-theme-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    font-size: 13px;
+    color: #888;
+}
+
+.hdfz-theme-info a,
+.hdfz-theme-info span {
+    color: #888;
+    text-decoration: none;
+}
+
+.hdfz-footer-logo img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+body.dark .hdfz-theme-info {
+    border-top-color: rgba(255, 255, 255, 0.05);
+    color: #7d7d7d;
+}
+
+body.dark .hdfz-theme-info a,
+body.dark .hdfz-theme-info span {
+    color: #7d7d7d;
+}
+
+/* 左侧固定导航栏：与顶栏同色系 */
+.hdfz-sidebar-nav {
+    position: fixed;
+    left: 0;
+    top: 60px; /* header 高度 */
+    width: 200px;
+    height: calc(100vh - 60px);
+    background: #1B4F8C;
+    border-right: none;
+    z-index: 99;
+    overflow-y: auto;
+    padding: 18px 0 24px;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.12);
+}
+
+.hdfz-sidebar-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.hdfz-sidebar-menu li {
+    position: relative;
+}
+
+.hdfz-sidebar-menu a {
+    display: block;
+    padding: 10px 20px;
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hdfz-sidebar-menu a:hover,
+.hdfz-sidebar-menu .current-menu-item > a,
+.hdfz-sidebar-menu .current_page_item > a {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+/* 二级菜单缩进 */
+.hdfz-sidebar-menu .sub-menu a {
+    padding-left: 36px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.hdfz-sidebar-menu .sub-menu a:hover {
+    color: #fff;
+}
+
+.hdfz-sidebar-menu a i {
+    width: 22px;
+    text-align: center;
+    margin-right: 8px;
+    opacity: 0.9;
+}
+
+.hdfz-sidebar-divider {
+    height: 1px;
+    margin: 10px 20px;
+    background: rgba(255, 255, 255, 0.15);
+    pointer-events: none;
+}
+
+/* 桌面端侧栏分隔线 */
+.hdfz-menu-divider {
+    padding: 8px 0;
+    list-style: none;
+    cursor: default;
+}
+.hdfz-menu-divider span {
+    display: block;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0 14px;
+}
+
+/* 给主体内容让出左侧边栏空间 */
+.hdfz-with-sidebar {
+    margin-left: 200px;
+}
+
+/* ============================================================
+   首页投稿卡片流
+   ============================================================ */
+
+.hdfz-homepage {
+    padding: 24px 20px;
+}
+
+.hdfz-hero {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.hdfz-hero-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1B4F8C;
+    margin: 0 0 6px;
+}
+
+.hdfz-hero-desc {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+.hdfz-wall-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.hdfz-wall-filter a {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    background: #fff;
+    color: #1B4F8C;
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid rgba(27, 79, 140, 0.2);
+    transition: all 0.15s;
+}
+
+.hdfz-wall-filter a:hover,
+.hdfz-wall-filter a.active {
+    background: #1B4F8C;
+    color: #fff;
+    border-color: #1B4F8C;
+}
+
+.hdfz-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.hdfz-post-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(27, 79, 140, 0.1);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.hdfz-post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(27, 79, 140, 0.16);
+}
+
+.hdfz-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.hdfz-card-image {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background: #e8eef5;
+    overflow: hidden;
+}
+
+.hdfz-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hdfz-card-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ab;
+    font-size: 48px;
+}
+
+.hdfz-card-wall-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #1B4F8C;
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.hdfz-card-wall-tag i {
+    font-size: 12px;
+    line-height: 1;
+}
+
+/* 置顶徽标 */
+.hdfz-card-sticky {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #e74c3c;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 10px;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 6px rgba(231,76,60,0.3);
+}
+
+.hdfz-card-body {
+    padding: 16px;
+}
+
+.hdfz-card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 10px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.hdfz-card-excerpt {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+    margin: 0 0 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.hdfz-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.hdfz-card-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.hdfz-card-author-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.hdfz-card-author-name {
+    font-size: 13px;
+    color: #444;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hdfz-card-time {
+    font-size: 12px;
+    color: #888;
+    flex-shrink: 0;
+}
+
+.hdfz-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.hdfz-pagination a,
+.hdfz-pagination span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #fff;
+    color: #1B4F8C;
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(27, 79, 140, 0.2);
+}
+
+.hdfz-pagination .current {
+    background: #1B4F8C;
+    color: #fff;
+    border-color: #1B4F8C;
+}
+
+.hdfz-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #888;
+}
+
+.hdfz-empty-state i {
+    font-size: 56px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+/* 移动设备：隐藏左侧边栏，恢复顶部汉堡菜单与默认布局 */
+@media (max-width: 860px) {
+    .hdfz-sidebar-nav {
+        display: none !important;
+    }
+
+    .hdfz-with-sidebar {
+        margin-left: 0 !important;
+    }
+
+    /* 移动端顶栏恢复显示原头像入口 */
+    .site-header .user-menu-wrapper {
+        display: block !important;
+    }
+
+    /* 顶栏品牌区向右偏移，避开左上角的独立汉堡按钮 */
+    .hdfz-header-brand {
+        margin-left: 50px;
+    }
+    /* 顶栏左侧增加内边距，让出独立按钮区域 */
+    .site-header {
+        padding-left: 50px;
+    }
+
+    .hdfz-search-wrapper {
+        padding: 0 12px;
+        max-width: none;
+    }
+
+    .hdfz-search-bar {
+        max-width: none;
+    }
+
+    .hdfz-search-bar input[type="search"] {
+        height: 34px;
+        font-size: 13px;
+    }
+
+    .hdfz-search-bar .fa-magnifying-glass {
+        font-size: 16px;
+    }
+
+    /* ---- 移动端侧边栏（仿 misakaservice.html，完全独立于主题） ---- */
+
+    /* 汉堡图标按钮：固定左上角 */
+    #hdfz-sb-toggle {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        z-index: 99999;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.92);
+        border: 2px solid #fff;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        font-size: 20px;
+        color: #1B4F8C;
+        font-weight: bold;
+    }
+    #hdfz-sb-toggle:active {
+        opacity: 0.7;
+    }
+
+    /* 遮罩层 */
+    #hdfz-sb-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 99990;
+        background: rgba(0,0,0,0.25);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    /* 侧边栏面板 */
+    #hdfz-sb-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 270px;
+        height: 100vh;
+        z-index: 99995;
+        background: #fff;
+        border-right: 2px solid #fff;
+        box-shadow: 4px 0 16px rgba(0,0,0,0.1);
+        transform: translateX(-110%);
+        transition: transform 0.3s ease;
+        padding: 50px 16px 20px;
+        box-sizing: border-box;
+        overflow-y: auto;
+    }
+
+    /* 侧边栏头部 */
+    .hdfz-sb-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    .hdfz-sb-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1B4F8C;
+    }
+    .hdfz-sb-close {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #f0f2f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 16px;
+        color: #666;
+        border: 2px solid #fff;
+    }
+
+    /* 菜单项 */
+    .hdfz-sb-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .hdfz-sb-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 16px;
+        border-radius: 12px;
+        background: #f5f7fa;
+        cursor: pointer;
+        border: 2px solid #fff;
+        font-size: 15px;
+        color: #2d2d2d;
+        transition: background 0.15s, color 0.15s;
+    }
+    .hdfz-sb-item:hover {
+        background: #edeff2;
+    }
+    .hdfz-sb-item i {
+        width: 22px;
+        text-align: center;
+        font-size: 17px;
+        color: #1B4F8C;
+        flex: 0 0 auto;
+    }
+    .hdfz-sb-item span {
+        flex: 1 1 auto;
+    }
+    .hdfz-sb-item.sb-active {
+        background: rgba(27, 79, 140, 0.12);
+        color: #1B4F8C;
+        font-weight: 600;
+    }
+    .hdfz-sb-item:active {
+        background: rgba(27, 79, 140, 0.08);
+    }
+
+    /* 分隔线 */
+    .hdfz-sb-divider {
+        height: 1px;
+        margin: 6px 0;
+        background: rgba(0,0,0,0.06);
+        pointer-events: none;
+    }
+}
+
+/* ── 强制浅色模式，隐藏深色切换按钮 ── */
+.skin-menu,
+.theme-controls,
+.font-family-controls { display: none !important; }
+
+/* 暴力覆盖所有深色样式 */
+body.dark,
+body.dark #wrapper,
+body.dark .wrapper,
+body.dark #content,
+body.dark .site-content,
+body.dark .site-footer,
+body.dark .hdfz-theme-info,
+body.dark .headertop,
+body.dark .header-info,
+body.dark .site-header,
+body.dark .hdfz-card,
+body.dark .hdfz-sb-sidebar,
+body.dark .hdfz-sb-item,
+body.dark .hdfz-vote-card,
+body.dark input,
+body.dark textarea,
+body.dark select,
+body.dark table,
+body.dark .wrap,
+body.dark .hdfz-dashboard-card,
+body.dark .entry-content,
+body.dark .post-list-thumb,
+body.dark * {
+    background-color: #fff !important;
+    color: #333 !important;
+    border-color: #e5e7eb !important;
+}
+body.dark a { color: #1B4F8C !important; }
+body.dark .hdfz-sb-item.sb-active { background: #1B4F8C !important; color: #fff !important; }
+body.dark .hdfz-card-wall-tag { background: #f0f6fc !important; color: #1B4F8C !important; }

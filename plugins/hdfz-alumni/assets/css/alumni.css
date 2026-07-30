@@ -1,0 +1,449 @@
+/**
+ * HDFZ 校友墙 - 前端样式
+ * 匹配 Sakurairo 主题风格：毛玻璃、圆角、深蓝强调色
+ */
+
+/* ── 变量 ─────────────────────────────────── */
+:root {
+    --hdfz-primary: #1B4F8C;
+    --hdfz-primary-light: #e0e7f0;
+    --hdfz-bg: #f5f7fa;
+    --hdfz-white: #ffffff;
+    --hdfz-text: #333333;
+    --hdfz-text-light: #888888;
+    --hdfz-gold: #a87a2a;
+    --hdfz-gold-bg: #fff8e7;
+    --hdfz-gold-border: #f0d6a0;
+    --hdfz-radius: 14px;
+    --hdfz-radius-sm: 10px;
+    --hdfz-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    --hdfz-blur: blur(6px);
+}
+
+/* ── 登录提示 ─────────────────────────────── */
+.hdfz-alumni-login-prompt {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    padding: 40px 20px;
+}
+.hdfz-alumni-login-card {
+    background: var(--hdfz-white);
+    border-radius: var(--hdfz-radius);
+    border: 2px solid var(--hdfz-white);
+    box-shadow: var(--hdfz-shadow);
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+}
+.hdfz-alumni-login-card h3 {
+    color: var(--hdfz-primary);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+.hdfz-alumni-login-card p {
+    color: var(--hdfz-text-light);
+    font-size: 14px;
+    margin: 0 0 20px;
+}
+
+/* ── 通用按钮 ────────────────────────────── */
+.hdfz-alumni-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 2px solid var(--hdfz-white);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--hdfz-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: var(--hdfz-shadow);
+    backdrop-filter: var(--hdfz-blur);
+}
+.hdfz-alumni-btn:hover {
+    background: var(--hdfz-primary);
+    color: var(--hdfz-white);
+}
+.hdfz-alumni-btn-primary {
+    background: var(--hdfz-primary);
+    color: var(--hdfz-white);
+    border-color: var(--hdfz-primary);
+}
+.hdfz-alumni-btn-primary:hover {
+    background: #15406e;
+}
+.hdfz-alumni-btn-cancel {
+    background: var(--hdfz-bg);
+    color: var(--hdfz-text-light);
+    border-color: var(--hdfz-bg);
+}
+.hdfz-alumni-btn-cancel:hover {
+    background: #e5e8ec;
+}
+
+/* ── 顶部操作栏 ──────────────────────────── */
+.hdfz-alumni-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 4px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.hdfz-alumni-title {
+    color: var(--hdfz-primary);
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.hdfz-alumni-title .dashicons {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+}
+.hdfz-alumni-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.hdfz-alumni-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.hdfz-alumni-search .dashicons-search {
+    position: absolute;
+    left: 10px;
+    color: var(--hdfz-primary);
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+.hdfz-alumni-search input {
+    width: 220px;
+    padding: 8px 10px 8px 32px;
+    border: 1px solid #d0d8e4;
+    border-radius: 20px;
+    background: var(--hdfz-white);
+    font-size: 13px;
+    color: var(--hdfz-text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.hdfz-alumni-search input:focus {
+    border-color: var(--hdfz-primary);
+    box-shadow: 0 0 0 3px rgba(27, 79, 140, 0.1);
+}
+@media (max-width: 600px) {
+    .hdfz-alumni-search input {
+        width: 160px;
+    }
+}
+
+/* ── 筛选栏 ──────────────────────────────── */
+.hdfz-alumni-filters {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: var(--hdfz-white);
+    border-radius: var(--hdfz-radius);
+    border: 2px solid var(--hdfz-white);
+    box-shadow: var(--hdfz-shadow);
+}
+.hdfz-alumni-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.hdfz-alumni-filter-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--hdfz-primary);
+    white-space: nowrap;
+}
+.hdfz-alumni-select {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #d0d8e4;
+    background: var(--hdfz-bg);
+    font-size: 13px;
+    color: var(--hdfz-text);
+    cursor: pointer;
+    min-width: 140px;
+}
+.hdfz-alumni-select:focus {
+    outline: none;
+    border-color: var(--hdfz-primary);
+}
+
+/* ── 统计面板 ────────────────────────────── */
+.hdfz-alumni-stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    background: var(--hdfz-white);
+    border-radius: var(--hdfz-radius);
+    border: 2px solid var(--hdfz-white);
+    box-shadow: var(--hdfz-shadow);
+}
+.hdfz-alumni-stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.hdfz-alumni-stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--hdfz-primary);
+}
+.hdfz-alumni-stat-label {
+    font-size: 12px;
+    color: var(--hdfz-text-light);
+}
+.hdfz-stats-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+.hdfz-stats-tag {
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    background: var(--hdfz-primary-light);
+    color: var(--hdfz-primary);
+    border: 1px solid #d0d8e4;
+}
+
+/* ── 校友寄语列表（网格卡片） ────────────── */
+.hdfz-alumni-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+.hdfz-alumni-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: var(--hdfz-text-light);
+    font-size: 14px;
+}
+.hdfz-alumni-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: var(--hdfz-text-light);
+    font-size: 14px;
+}
+
+/* 单条校友卡片 */
+.hdfz-alumni-card {
+    background: var(--hdfz-bg);
+    border-radius: var(--hdfz-radius);
+    border: 2px solid var(--hdfz-white);
+    padding: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.hdfz-alumni-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.hdfz-alumni-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+.hdfz-alumni-card-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--hdfz-primary);
+    margin: 0;
+}
+.hdfz-alumni-card-year {
+    font-size: 12px;
+    color: var(--hdfz-primary);
+    background: var(--hdfz-primary-light);
+    padding: 2px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--hdfz-white);
+    white-space: nowrap;
+}
+.hdfz-alumni-card-major {
+    font-size: 12px;
+    color: var(--hdfz-primary);
+    background: var(--hdfz-primary-light);
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    border: 1px solid #d0d8e4;
+    margin-bottom: 8px;
+}
+.hdfz-alumni-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+.hdfz-alumni-card-tag {
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--hdfz-gold-border);
+    background: var(--hdfz-gold-bg);
+    font-size: 11px;
+    color: var(--hdfz-gold);
+}
+.hdfz-alumni-card-content {
+    font-size: 14px;
+    color: var(--hdfz-text);
+    line-height: 1.6;
+    margin: 0;
+    word-break: break-word;
+}
+
+/* ── 发布表单模态框 ──────────────────────── */
+.hdfz-alumni-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+}
+.hdfz-alumni-modal {
+    background: var(--hdfz-white);
+    border-radius: var(--hdfz-radius);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.hdfz-alumni-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #eee;
+}
+.hdfz-alumni-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--hdfz-primary);
+}
+.hdfz-alumni-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+    padding: 4px 8px;
+    line-height: 1;
+}
+.hdfz-alumni-modal-close:hover {
+    color: var(--hdfz-text);
+}
+
+/* ── 表单样式 ────────────────────────────── */
+.hdfz-alumni-form {
+    padding: 24px;
+}
+.hdfz-alumni-field {
+    margin-bottom: 16px;
+}
+.hdfz-alumni-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--hdfz-primary);
+    margin-bottom: 6px;
+}
+.hdfz-alumni-field label small {
+    font-weight: 400;
+    color: var(--hdfz-text-light);
+}
+.hdfz-alumni-field input[type="text"],
+.hdfz-alumni-field input[type="number"],
+.hdfz-alumni-field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #d0d8e4;
+    border-radius: var(--hdfz-radius-sm);
+    font-size: 14px;
+    color: var(--hdfz-text);
+    background: var(--hdfz-bg);
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+.hdfz-alumni-field input:focus,
+.hdfz-alumni-field textarea:focus {
+    outline: none;
+    border-color: var(--hdfz-primary);
+    background: var(--hdfz-white);
+}
+.hdfz-alumni-field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+.hdfz-alumni-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+.hdfz-alumni-form-message {
+    margin-top: 12px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+.hdfz-alumni-form-message.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+.hdfz-alumni-form-message.error {
+    background: #fbe9e7;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+
+/* ── 响应式 ──────────────────────────────── */
+@media (max-width: 600px) {
+    .hdfz-alumni-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    .hdfz-alumni-filters {
+        flex-direction: column;
+    }
+    .hdfz-alumni-list {
+        grid-template-columns: 1fr;
+    }
+    .hdfz-alumni-modal {
+        width: 95%;
+        margin: 10px;
+    }
+}

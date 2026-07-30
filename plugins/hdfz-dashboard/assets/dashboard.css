@@ -1,0 +1,297 @@
+/* 校园墙统一后台样式 */
+
+.hdfz-dashboard h1 {
+    color: #1B4F8C;
+    margin-bottom: 16px;
+}
+
+.hdfz-dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.hdfz-dashboard-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #c5d9ed;
+    border-radius: 12px;
+    padding: 20px;
+    text-decoration: none;
+    color: #1B4F8C;
+    box-shadow: 0 2px 6px rgba(27, 79, 140, 0.08);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.hdfz-dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(27, 79, 140, 0.14);
+}
+
+.hdfz-dashboard-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.hdfz-dashboard-card p {
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.hdfz-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 16px 0;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hdfz-search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hdfz-search-form input[type="search"] {
+    width: 240px;
+}
+
+.hdfz-table th {
+    font-weight: 600;
+    color: #1B4F8C;
+}
+
+.hdfz-simple-form .form-table th {
+    width: 120px;
+}
+
+.hdfz-simple-form .wp-editor-wrap {
+    max-width: 720px;
+}
+
+.subsubsub a.current {
+    color: #1B4F8C;
+    font-weight: 600;
+}
+
+/* ============================================================
+   校友寄语表单（现代化卡片式）
+   ============================================================ */
+.hdfz-alumni-form-wrap {
+    max-width: 720px;
+    margin: 20px auto;
+}
+.hdfz-form-title {
+    font-size: 24px;
+    color: #1B4F8C;
+    margin: 0 0 4px;
+    font-weight: 700;
+}
+.hdfz-form-subtitle {
+    color: #888;
+    font-size: 13px;
+    margin: 0 0 20px;
+}
+.hdfz-form-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.hdfz-form-section-title {
+    font-size: 14px;
+    color: #1B4F8C;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eef2f7;
+    font-weight: 600;
+}
+.hdfz-form-row {
+    margin-bottom: 16px;
+}
+.hdfz-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.hdfz-form-label {
+    display: block;
+    font-size: 13px;
+    color: #374151;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.hdfz-form-input {
+    width: 100%;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    box-sizing: border-box;
+}
+.hdfz-form-input:focus {
+    outline: none;
+    border-color: #1B4F8C;
+    box-shadow: 0 0 0 3px rgba(27, 79, 140, 0.12);
+}
+.hdfz-form-hint {
+    color: #9ca3af;
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+.hdfz-form-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 8px;
+}
+.hdfz-btn {
+    display: inline-block;
+    padding: 9px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s, transform 0.05s;
+}
+.hdfz-btn:active {
+    transform: translateY(1px);
+}
+.hdfz-btn-primary {
+    background: #1B4F8C;
+    color: #fff;
+}
+.hdfz-btn-primary:hover {
+    background: #163E6F;
+    color: #fff;
+}
+.hdfz-btn-secondary {
+    background: #f3f4f6;
+    color: #374151;
+}
+.hdfz-btn-secondary:hover {
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+/* ============================================================
+   Markdown 双栏编辑器
+   ============================================================ */
+#hdfz-md-box .inside {
+    padding: 0;
+    margin: 0;
+}
+#hdfz-md-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+#hdfz-md-toolbar .hdfz-md-info {
+    font-size: 12px;
+    color: #6b7280;
+}
+#hdfz-md-panes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 400px;
+}
+#hdfz-md-pane-source,
+#hdfz-md-pane-preview {
+    display: flex;
+    flex-direction: column;
+}
+#hdfz-md-pane-source {
+    border-right: 1px solid #e5e7eb;
+}
+#hdfz-md-pane-header {
+    background: #f3f4f6;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+#hdfz-md-source {
+    flex: 1;
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    background: #fafafa;
+    color: #1f2937;
+    box-sizing: border-box;
+    min-height: 360px;
+}
+#hdfz-md-source:focus {
+    background: #fff;
+}
+#hdfz-md-preview {
+    flex: 1;
+    padding: 14px 16px;
+    overflow: auto;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1f2937;
+    min-height: 360px;
+    box-sizing: border-box;
+}
+#hdfz-md-preview h1,
+#hdfz-md-preview h2,
+#hdfz-md-preview h3,
+#hdfz-md-preview h4,
+#hdfz-md-preview h5,
+#hdfz-md-preview h6 {
+    margin: 16px 0 8px;
+    font-weight: 700;
+    color: #1B4F8C;
+}
+#hdfz-md-preview h1 { font-size: 22px; }
+#hdfz-md-preview h2 { font-size: 20px; }
+#hdfz-md-preview h3 { font-size: 18px; }
+#hdfz-md-preview h4 { font-size: 16px; }
+#hdfz-md-preview p { margin: 0 0 12px; }
+#hdfz-md-preview ul,
+#hdfz-md-preview ol { margin: 0 0 12px 24px; }
+#hdfz-md-preview blockquote {
+    border-left: 3px solid #d1d5db;
+    padding-left: 12px;
+    color: #6b7280;
+    margin: 0 0 12px;
+}
+#hdfz-md-preview code {
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 12.5px;
+    color: #e11d48;
+}
+#hdfz-md-preview hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 14px 0;
+}
+#hdfz-md-preview a { color: #1B4F8C; }
+#hdfz-md-preview img { max-width: 100%; border-radius: 4px; }
